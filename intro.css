@@ -1,0 +1,15 @@
+/* Abertura dimensional, breve e sem bloquear a navegação. */
+.intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,#152d4a 0%,#080d16 44%,#040508 81%);perspective:850px;animation:introExit .48s ease-in 1.9s forwards}
+.intro::before,.intro::after{content:"";position:absolute;width:150vw;height:2px;background:linear-gradient(90deg,transparent,#236cff 34%,#77c6ff 50%,#236cff 66%,transparent);box-shadow:0 0 20px #347fff,0 0 50px #205dff;opacity:0;transform:rotate(-27deg) translateY(-18vh);animation:raySweep 1.4s .1s ease-out both}
+.intro::after{transform:rotate(-27deg) translateY(29vh);animation-delay:.24s}
+.intro-brand{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;animation:brandIn 1.15s cubic-bezier(.18,.7,.16,1) both}
+.intro-md{font-family:Arial,Helvetica,sans-serif;font-style:italic;font-size:clamp(90px,25vw,184px);line-height:.9;font-weight:1000;letter-spacing:-.12em;padding-right:.12em;color:#479dff;text-shadow:0 1px 0 #1a68c4,0 2px 0 #195caf,0 3px 0 #144e9c,0 4px 0 #103d80,0 5px 0 #103767,0 6px 0 #0b2d55,0 7px 0 #09254a,0 11px 20px #000,0 0 52px #2068ff60}
+.intro-name{font-size:clamp(20px,5.6vw,42px);line-height:1.1;letter-spacing:.055em;font-style:italic;font-weight:900;color:#f5f8ff;text-shadow:0 1px #9da9ba,0 2px #6d7b91,0 3px #465166,0 7px 16px #000;margin-top:12px}
+.intro-rule{height:2px;width:83%;margin-top:20px;background:linear-gradient(90deg,transparent,#378cff,#a7d8ff,#378cff,transparent);box-shadow:0 0 12px #468cff;animation:ruleIn .8s .45s ease-out both}
+@keyframes brandIn{0%{transform:translateZ(-480px) rotateY(-44deg) rotateX(14deg) scale(.75);opacity:0;filter:blur(8px)}65%{transform:translateZ(18px) rotateY(9deg) rotateX(-3deg) scale(1.03);opacity:1;filter:blur(0)}100%{transform:translateZ(0) rotateY(0) rotateX(0) scale(1);opacity:1;filter:blur(0)}}
+@keyframes raySweep{0%{opacity:0;translate:-40% -15vh}40%{opacity:.75}100%{opacity:0;translate:40% 15vh}}
+@keyframes ruleIn{0%{scale:0 1;opacity:0}100%{scale:1 1;opacity:1}}
+@keyframes introExit{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+
+
